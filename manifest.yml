@@ -1,6 +1,6 @@
-# Backplane (backplane/v1) description of this repository, gathered into
-# https://github.com/wellcomecollection/catalog, which names the owning team
-# for this repository wherever it appears (for example in the security digests).
+# Backplane (backplane/v1) description of this repository. Backplane names the
+# owning team for this repository wherever it appears (for example in the
+# security digests).
 apiVersion: backplane/v1
 kind: System
 metadata:
