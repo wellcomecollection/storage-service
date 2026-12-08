@@ -40,7 +40,10 @@ echo "*** Building Docker image for sbt app"
 SOURCE_REPOSITORY=$(git config --get remote.origin.url | sed -E 's#^.*github\.com(:[0-9]+)?[:/]##; s#\.git$##')
 SOURCE_REVISION=$(git rev-parse HEAD)
 
+# --pull and --no-cache so each build takes the current base image and OS security fixes.
 docker build \
+  --pull \
+  --no-cache \
   --file "$PROJECT_DIRECTORY/Dockerfile" \
   --tag "$PROJECT_NAME:$IMAGE_TAG" \
   --label "org.opencontainers.image.source=https://github.com/$SOURCE_REPOSITORY" \
