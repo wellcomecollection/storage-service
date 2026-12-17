@@ -1,7 +1,7 @@
 #!/bin/sh
 
 echo "Installing packages..."
-npm install
+npm ci
 
 echo "Building app..."
 npm run build
