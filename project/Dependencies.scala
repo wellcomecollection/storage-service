@@ -90,6 +90,8 @@ object ExternalDependencies {
     val netty = "4.1.138.Final"
     val commonsCodec = "1.17.1"
     val commonsCompress = "1.27.1"
+    // commons-compress 1.27.1 brings in commons-lang3 3.16.0 (CVE-2025-48924)
+    val commonsLang3 = "3.18.0"
     val commonsIO = "2.17.0"
     val mockito = "5.13.0"
     val scalatest = "3.2.19"
@@ -117,7 +119,8 @@ object ExternalDependencies {
     "io.netty" % "netty-resolver-dns" % versions.netty,
     "io.netty" % "netty-codec-dns" % versions.netty,
     "io.netty" % "netty-handler-proxy" % versions.netty,
-    "io.netty" % "netty-transport-native-epoll" % versions.netty
+    "io.netty" % "netty-transport-native-epoll" % versions.netty,
+    "io.netty" % "netty-transport-native-kqueue" % versions.netty
   )
 
   // Used to arrive through the AWS SDK's apache-client, which scala-libs no longer brings in
@@ -126,7 +129,8 @@ object ExternalDependencies {
   )
 
   val commonsCompressDependencies = Seq(
-    "org.apache.commons" % "commons-compress" % versions.commonsCompress
+    "org.apache.commons" % "commons-compress" % versions.commonsCompress,
+    "org.apache.commons" % "commons-lang3" % versions.commonsLang3
   )
 
   val commonsIODependencies = Seq(
